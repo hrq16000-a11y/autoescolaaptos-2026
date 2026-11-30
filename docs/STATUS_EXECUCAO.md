@@ -15,3 +15,7 @@
 
 - GET ao domínio oficial retornou HTTP 200, HTML inicial ainda com og:image e twitter:image apontando a `https://autoescolaaptos.com.br/og-image.png`. GET a `/social-preview.png` retornou HTTP 404. A produção ainda não comprova #23, embora Git sincronizado e CI GitHub tenham sido registrados na rodada paralela.
 - Conector Lovable indisponível (erro interno); não foi possível abrir editor nesta intervenção para obter log específico da falha. Não repetir código já integrado nem criar hosting, alterar DNS ou executar fila. Próxima ação: obter log da falha de materialização no projeto existente, corrigir apenas causa demonstrada, confirmar preview no SHA correto, publicar e verificar HTML inicial + PNG real.
+
+
+## Continuação operacional — 30/11/2026 BRT
+- #23 permanece integrada; conector Lovable do projeto correto retornou erro interno. Tentativa direta de abrir o editor existente mostrou estado de carregamento e, em seguida, restrição de acesso da política da sessão à observação do conteúdo. Não há nova evidência de erro do código ou build atual; não contornar restrição, não executar fila/Max e não publicar uma prévia sem comprovação. Próxima ação: obter detalhes do erro do build no editor autorizado, corrigir somente a causa, confirmar estado sincronizado e publicar/validar PNG e metadados do domínio. Nenhuma mudança de runtime, dados, DNS ou deploy.
