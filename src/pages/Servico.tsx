@@ -6,65 +6,13 @@ import SEO from "@/components/SEO";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import CTAButton from "@/components/CTAButton";
-import SocialProof from "@/components/SocialProof";
+import GoogleReviews from "@/components/GoogleReviews";
 import RelatedLinks from "@/components/RelatedLinks";
 import { SERVICOS } from "@/data/servicosData";
 
-export function getServicoJsonLd(data: (typeof SERVICOS)[string]) {
-  const url = `https://autoescolaaptos.com.br/${data.slug}`;
+import { getServicoJsonLd } from "@/lib/service-jsonld";
 
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "@id": `${url}#service`,
-        name: data.serviceType,
-        serviceType: data.serviceType,
-        description: data.metaDescription,
-        provider: {
-          "@type": "DrivingSchool",
-          name: "Autoescola APTOS",
-          telephone: "+554133833627",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "São José dos Pinhais",
-            addressRegion: "PR",
-            addressCountry: "BR",
-          },
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "4.9",
-            reviewCount: "320",
-          },
-        },
-        areaServed: { "@type": "City", name: "São José dos Pinhais" },
-        offers: {
-          "@type": "Offer",
-          availability: "https://schema.org/InStock",
-          priceCurrency: "BRL",
-        },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: data.faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Início", item: "https://autoescolaaptos.com.br/" },
-          { "@type": "ListItem", position: 2, name: "Autoescola SJP", item: "https://autoescolaaptos.com.br/autoescola-sao-jose-dos-pinhais" },
-          { "@type": "ListItem", position: 3, name: data.badge, item: url },
-        ],
-      },
-    ],
-  };
-
-}
+export { getServicoJsonLd } from "@/lib/service-jsonld";
 
 const Servico = () => {
   const location = useLocation();
@@ -267,7 +215,7 @@ const Servico = () => {
         </div>
       </section>
 
-      <SocialProof variant="compact" />
+      <GoogleReviews />
 
       {/* FAQ */}
       <section className="py-16 bg-muted/30">
