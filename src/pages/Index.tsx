@@ -73,6 +73,34 @@ const Index = () => {
     return () => window.clearInterval(checkDeadline);
   }, []);
 
+  useEffect(() => {
+    const home = document.querySelector<HTMLElement>('main[data-home-motion="aptos"]');
+    if (
+      !home ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) return;
+
+    const targets = Array.from(home.querySelectorAll<HTMLElement>("[data-home-reveal]"));
+    if (!targets.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+
+    targets.forEach((target) => observer.observe(target));
+    home.classList.add("aptos-motion-ready");
+
+    return () => {
+      observer.disconnect();
+      home.classList.remove("aptos-motion-ready");
+    };
+  }, []);
 
   const homeRelated = [
     {
@@ -123,7 +151,7 @@ const Index = () => {
   ];
 
   return (
-    <main className="min-h-screen overflow-x-clip">
+    <main className="min-h-screen overflow-x-clip" data-home-motion="aptos">
       <SEO
         title="Autoescola em São José dos Pinhais | APTOS — CNH, Aulas e Reciclagem"
         description="Autoescola APTOS em São José dos Pinhais: primeira habilitação, inclusão de categoria, reciclagem, reteste e aulas práticas. Solicite seu orçamento."
@@ -131,7 +159,7 @@ const Index = () => {
         jsonLd={homeJsonLd}
       />
       <Navbar />
-      <Hero />
+      <div className="aptos-home-hero-entry"><Hero /></div>
 
       <section
         aria-label="Novidade: aulas em carro automático"
@@ -185,7 +213,7 @@ const Index = () => {
         </div>
       </section>
 
-      <Services />
+      <div className="aptos-home-services" data-home-reveal><Services /></div>
       <TimelineCNH />
       <ProcessoHabilitacao />
       <PromoSection />
@@ -193,7 +221,7 @@ const Index = () => {
       <GoogleReviews />
       <About />
       <HomeFAQ />
-      <Contact />
+      <div className="aptos-home-contact" data-home-reveal><Contact /></div>
       <RelatedLinks title="Explore a APTOS" links={homeRelated} />
       <Footer />
       <FloatingWhatsApp />

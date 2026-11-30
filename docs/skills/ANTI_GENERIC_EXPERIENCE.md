@@ -23,3 +23,14 @@ Sem roteiro de arte próprio, sem hierarquia e evidência da jornada, com templa
 ## Aplicação local — Autoescola Aptos
 Escolha de curso e orçamento, identidade atual, informação verificável; não mudar dados/serviços e não publicar build quebrado.
 
+
+
+## R1 — Home com motion de jornada (30/11/2026)
+- Branch: feat/aptos-home-motion-r1-20261130; base main: 013e209aeefd0f470c695eb46c2a4948cc0aa120.
+- Momentos assinados: entrada do Hero; reveal de Serviços; reveal de Contato. Três momentos principais, sem ocultar conteúdo antes da hidratação.
+- Interações: zoom sutil nas fotos do carrossel desktop, feedback curto dos controles e elevação discreta dos cards de serviço em ponteiro fino. Carrossel, controles, campanha e CTA existentes foram preservados.
+- Implementação: CSS + IntersectionObserver nativo; entradas limitadas a transform/opacity; easing compartilhado; conteúdo visível sem JavaScript/IO e com prefers-reduced-motion.
+- Decisão de biblioteca: Framer Motion permanece no package, mas não foi reintroduzido no Hero. A branch design/premium-r6-jornada-cnh está 20 commits atrás e removeu motion de componentes; não foi cherry-picked. CSS é mais leve para esta entrada/reveal e evita hidratação/JS adicionais.
+- Reanimate: requisitos revisados; não instalado. Skill orientado ao Claude Code, requer Bun 1.1+ e macOS/Linux, com cerca de 250 MB de downloads na primeira execução. Reservar para reconstrução frame a frame de referência específica em ambiente compatível.
+- Não alterado: conteúdo regulatório, campanha/valores, formulário/funis, Analytics, SEO/JSON-LD, canonical, sitemap, Supabase/Lovable Cloud, Auth, dados, DNS, hosting e infraestrutura.
+- Validação: branch isolada; CI da PR será a verificação automatizada. Preview/produção não declarados.
