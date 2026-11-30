@@ -33,6 +33,7 @@ jobs:
       - run: node --test tests/cnh-blog-legado-2026.test.mjs
       - run: node --test tests/faq-consistencia-2026.test.mjs
       - run: node --test tests/jsonld-audit.test.mjs
+      - run: node --experimental-strip-types --test tests/service-jsonld.test.mjs
       - run: node --test tests/cnh-prazos-transversais.test.mjs
       - run: node --test tests/aptos-obsolete-cleanup.test.mjs
       - run: node --test tests/aptos-1contato-mobile-layout.test.mjs
