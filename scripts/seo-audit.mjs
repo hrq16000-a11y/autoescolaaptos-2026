@@ -15,6 +15,7 @@
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { auditJsonLd } from "./jsonld-audit.mjs";
 
 const ROOT = process.cwd();
 const OUT = join(ROOT, "public", "seo-audit.json");
@@ -42,6 +43,10 @@ else if (description.length > 165)
 
 if (!/og:title/i.test(html)) add("warn", "metatags", "og:title ausente no index.html.");
 if (!/twitter:card/i.test(html)) add("warn", "metatags", "twitter:card ausente no index.html.");
+
+// ---------- JSON-LD presente no HTML inicial ----------
+const jsonLdReport = auditJsonLd(html, canonical);
+for (const error of jsonLdReport.errors) add("error", "json-ld", error);
 
 // ---------- contrato de imagem social ----------
 const socialTags = (key) => [...html.matchAll(/<meta\b[^>]*>/gi)]
@@ -171,6 +176,7 @@ const report = {
   robots: { present: Boolean(robots), disallowed },
   issues,
   pages: pageReport,
+  jsonLd: { scripts: jsonLdReport.scripts, nodes: jsonLdReport.nodes, errors: jsonLdReport.errors.length },
 };
 
 writeFileSync(OUT, JSON.stringify(report, null, 2));

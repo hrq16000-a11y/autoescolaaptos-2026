@@ -30,17 +30,33 @@ const FAQ = () => {
     ? faqData.filter(item => item.category === activeCategory)
     : faqData;
 
+  // Reusar as mesmas perguntas exibidas e a hierarquia real da página.
+  const faqCanonical = "https://autoescolaaptos.com.br/perguntas-frequentes";
   const faqJsonLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqData.map(item => ({
-      "@type": "Question",
-      "name": item.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": item.answer
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "@id": `${faqCanonical}#faq`,
+        "url": faqCanonical,
+        "mainEntity": faqData.map(item => ({
+          "@type": "Question",
+          "name": item.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": item.answer
+          }
+        }))
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${faqCanonical}#breadcrumb`,
+        "itemListElement": [
+          { "@type": "ListItem", position: 1, name: "Início", item: "https://autoescolaaptos.com.br/" },
+          { "@type": "ListItem", position: 2, name: "Perguntas Frequentes", item: faqCanonical }
+        ]
       }
-    }))
+    ]
   };
 
   return (
@@ -48,7 +64,7 @@ const FAQ = () => {
       <SEO 
         title="Perguntas Frequentes CNH | Autoescola APTOS"
         description="Dúvidas sobre 1ª habilitação, renovação de CNH, mudança de categoria e reciclagem. FAQ da Autoescola APTOS em São José dos Pinhais."
-        canonical="/perguntas-frequentes"
+        canonical={faqCanonical}
         jsonLd={faqJsonLd}
       />
       
