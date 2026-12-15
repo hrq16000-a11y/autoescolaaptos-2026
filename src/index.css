@@ -36,6 +36,7 @@
     --destructive-foreground: 0 0% 100%;
 
     --radius: 0.75rem;
+    --aptos-motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     
     /* Custom Gradients */
     --gradient-hero: linear-gradient(135deg, hsl(0 78% 48%) 0%, hsl(352 78% 38%) 100%);
@@ -172,5 +173,78 @@
   
   .transition-fast {
     transition: var(--transition-fast);
+  }
+}
+
+
+/* R1 · Home motion — progressivo, leve e específico da jornada APTOS. */
+@keyframes aptos-home-hero-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.aptos-home-hero-entry {
+  animation: aptos-home-hero-enter 640ms var(--aptos-motion-ease-out) both;
+}
+
+/* Scroll reveal progressive enhancement: conteúdo visível sem JS/IO. */
+main[data-home-motion="aptos"].aptos-motion-ready [data-home-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 380ms var(--aptos-motion-ease-out),
+    transform 380ms var(--aptos-motion-ease-out);
+}
+
+main[data-home-motion="aptos"].aptos-motion-ready [data-home-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Interações reservadas a mouse/trackpad; toque e teclado mantêm estado estável. */
+@media (hover: hover) and (pointer: fine) {
+  .aptos-home-hero-entry #inicio-desktop article img {
+    transition: transform 700ms var(--aptos-motion-ease-out);
+  }
+
+  .aptos-home-hero-entry #inicio-desktop article:hover img {
+    transform: scale(1.025);
+  }
+
+  .aptos-home-hero-entry #inicio-desktop button {
+    transition: transform 140ms ease-out;
+  }
+
+  .aptos-home-hero-entry #inicio-desktop button:active {
+    transform: scale(0.97);
+  }
+
+  .aptos-home-services #servicos .grid > div > .group {
+    transition:
+      transform 220ms var(--aptos-motion-ease-out),
+      box-shadow 220ms ease,
+      border-color 180ms ease;
+  }
+
+  .aptos-home-services #servicos .grid > div > .group:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aptos-home-hero-entry { animation: none !important; }
+
+  main[data-home-motion="aptos"].aptos-motion-ready [data-home-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .aptos-home-hero-entry #inicio-desktop article img,
+  .aptos-home-hero-entry #inicio-desktop button,
+  .aptos-home-services #servicos .grid > div > .group {
+    transition: none !important;
+    transform: none !important;
   }
 }
