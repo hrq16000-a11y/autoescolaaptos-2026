@@ -1,6 +1,7 @@
 {
   "project": "autoescolaaptos",
-  "release": "aptos-r19-20261016",
-  "repository": "hrq16000-a11y/autoescolaaptos",
+  "release": "aptos-r22.2-20261215",
+  "repository": "hrq16000-a11y/autoescolaaptos-2026",
+  "commit": "1e2aeec11413d0e4f937886a0385961be88f692b",
   "purpose": "public-deployment-verification"
 }

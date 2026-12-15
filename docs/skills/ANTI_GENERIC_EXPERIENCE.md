@@ -23,8 +23,6 @@ Sem roteiro de arte próprio, sem hierarquia e evidência da jornada, com templa
 ## Aplicação local — Autoescola Aptos
 Escolha de curso e orçamento, identidade atual, informação verificável; não mudar dados/serviços e não publicar build quebrado.
 
-
-
 ## R1 — Home com motion de jornada (30/11/2026)
 - Branch: feat/aptos-home-motion-r1-20261130; base main: 013e209aeefd0f470c695eb46c2a4948cc0aa120.
 - Momentos assinados: entrada do Hero; reveal de Serviços; reveal de Contato. Três momentos principais, sem ocultar conteúdo antes da hidratação.
