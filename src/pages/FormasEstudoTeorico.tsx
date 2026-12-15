@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import SEO from "@/components/SEO";
+import CTAButton from "@/components/CTAButton";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -141,6 +142,39 @@ const FormasEstudoTeorico = () => {
                   Conheça as diferentes modalidades disponíveis para realizar o curso teórico 
                   obrigatório para obtenção da CNH, conforme a Resolução 1020/2025.
                 </p>
+              </motion.div>
+
+              {/* Chamada de orçamento — reutiliza o atendimento canônico (funil de qualificação) */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15 }}
+                className="max-w-2xl rounded-2xl border border-primary/20 bg-card p-6 shadow-medium"
+              >
+                <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-1">
+                  Orçamento do curso teórico
+                </p>
+                <p className="text-muted-foreground mb-5">
+                  Diga qual modalidade você quer estudar e receba os valores, prazos e próximas
+                  turmas em São José dos Pinhais.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <CTAButton
+                    intent="funil"
+                    trackingSource="formas_estudo_teorico_hero"
+                    trackingLabel="orcamento_topo"
+                  >
+                    Simular meu orçamento
+                  </CTAButton>
+                  <CTAButton
+                    intent="telefone"
+                    variant="outline"
+                    trackingSource="formas_estudo_teorico_hero"
+                    trackingLabel="telefone_topo"
+                  >
+                    (41) 3383-3627
+                  </CTAButton>
+                </div>
               </motion.div>
             </div>
           </div>
